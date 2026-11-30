@@ -1,5 +1,5 @@
 from tethysapp.tethysdash.plugin_helpers import TethysDashPlugin, LayerConfigurationBuilder
-from tethysdash_plugin_hydroserver.utilities import hydroserver_instance_get, hydroserver_workspace_sites_geojson_get
+from tethysdash_plugin_hydroserver.utilities import hydroserver_connection_parse, hydroserver_instance_get, hydroserver_workspace_sites_geojson_get
 from tethysdash_plugin_hydroserver.symbology import sites_symbology_build
 
 
@@ -7,8 +7,7 @@ class HydroServerSitesMapLayer(TethysDashPlugin):
     """HydroServer Sites Map Layer Plugin"""
     name = "hydroserver_sites_map_layer"
     args = {
-        "host_url": "text",
-        "api_key": "secret",
+        "connection": "secret",
         "workspace_id": "text",
     }
     group = "HydroServer"
@@ -36,15 +35,14 @@ class HydroServerSitesMapLayer(TethysDashPlugin):
                 at render time by fetch_features().
         """
         # Get the arguments for the HydroServer connection
-        host_url = self.get_arg("host_url")
-        api_key = self.get_arg("api_key")
+        connection = self.get_arg("connection")
+        host_url, api_key = hydroserver_connection_parse(connection)
         workspace_id = self.get_arg("workspace_id")
 
         # Configure the layer for displaying the sites on the map
         layer_builder = LayerConfigurationBuilder(self.LAYER_NAME, "GeoJSON")
         layer_builder.set_plugin_source("hydroserver_sites_map_layer", {
-            "host_url": host_url,
-            "api_key": "",  # Leave blank so the API key is not exposed in the client-side configuration
+            "connection": "",  # Leave blank so the API key is not exposed in the client-side configuration
             "workspace_id": workspace_id,
         })
 
@@ -88,7 +86,10 @@ class HydroServerSitesMapLayer(TethysDashPlugin):
             dict: A GeoJSON FeatureCollection of the workspace's sites.
         """
         # Get the HydroServer API instance
-        hs_api = hydroserver_instance_get(self.host_url, self.api_key)
+        connection = self.get_arg("connection")
+        host_url, api_key = hydroserver_connection_parse(connection)
+
+        hs_api = hydroserver_instance_get(host_url, api_key)
 
         # Fetch the GeoJSON feature collection for the workspace's sites
         return hydroserver_workspace_sites_geojson_get(hs_api, self.workspace_id)

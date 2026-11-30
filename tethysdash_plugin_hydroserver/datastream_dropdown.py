@@ -1,13 +1,12 @@
 from tethysapp.tethysdash.plugin_helpers import TethysDashPlugin
-from tethysdash_plugin_hydroserver.utilities import hydroserver_instance_get
+from tethysdash_plugin_hydroserver.utilities import hydroserver_connection_parse, hydroserver_instance_get
 
 
 class HydroServerDatastreamDropdown(TethysDashPlugin):
     """HydroServer Datastream Dropdown Plugin"""
     name = "hydroserver_datastream_dropdown"
     args = {
-        "host_url": "text",
-        "api_key": "secret",
+        "connection": "secret",
         "workspace_id": "text",
         "site_id": "text",          # Optional
     }
@@ -31,8 +30,8 @@ class HydroServerDatastreamDropdown(TethysDashPlugin):
             dict: A configuration for the datastream dropdown variable input.
         """
         # Get the arguments
-        host_url = self.get_arg("host_url")
-        api_key = self.get_arg("api_key")
+        connection = self.get_arg("connection")
+        host_url, api_key = hydroserver_connection_parse(connection)
         workspace_id = self.get_arg("workspace_id")
         site_id = self.get_arg("site_id")
 

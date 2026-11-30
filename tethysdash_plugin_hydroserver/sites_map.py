@@ -1,5 +1,6 @@
 from tethysapp.tethysdash.plugin_helpers import TethysDashPlugin, LayerConfigurationBuilder
 from tethysdash_plugin_hydroserver.utilities import (
+    hydroserver_connection_parse,
     hydroserver_instance_get,
     hydroserver_workspace_sites_geojson_get,
 )
@@ -10,8 +11,7 @@ class HydroServerSitesMap(TethysDashPlugin):
     """HydroServer Sites Map Plugin"""
     name = "hydroserver_sites_map"
     args = {
-        "host_url": "text",
-        "api_key": "secret",
+        "connection": "secret",
         "workspace_id": "text",
     }
     group = "HydroServer"
@@ -33,7 +33,9 @@ class HydroServerSitesMap(TethysDashPlugin):
         Fetch the sites for the configured workspace and return a map visualization of them as a GeoJSON point layer.
         """
         # Get the HydroServer API instance
-        hs_api = hydroserver_instance_get(self.host_url, self.api_key)
+        connection = self.get_arg("connection")
+        host_url, api_key = hydroserver_connection_parse(connection)
+        hs_api = hydroserver_instance_get(host_url, api_key)
 
         # Fetch the workspace's sites as a GeoJSON FeatureCollection
         geojson_sites_feature_collection = hydroserver_workspace_sites_geojson_get(hs_api, self.workspace_id)

@@ -6,11 +6,27 @@ A Tethys Dash plugin that provides a collection of HydroServer visualizations
 > This plugin uses the secret argument feature that was added to Tethys Dash in version `0.20.5`.
 > Because of this, Tethys Dash version `0.20.5` or later is required to use this plugin.
 
+## Connecting to HydroServer
+
+Every visualization in this plugin connects to HydroServer through a single `connection` argument. It
+is a secret argument, so Tethys Dash stores it encrypted and never sends its value back to the browser.
+
+Enter the connection as the host URL and API key joined by a `|`:
+
+```
+https://www.hydroserver.org|your-api-key
+```
+
+Combining the host and key into one secret keeps the key safe from those who have edit access. If the
+host URL and key were separate arguments, anyone with edit access could change the host URL to their own
+server, allowing them to gain access to the API key by sending it to their own server.
+
 ## HydroServer Datastream Plot
 
 The **HydroServer Datastream Plot** visualization plots a single datastream's observations over time
-as a Plotly line chart. You configure it with the HydroServer host URL, an API key, and the
-datastream's id, plus an optional start and end date to limit the time range.
+as a Plotly line chart. You configure it with the HydroServer connection (see
+[Connecting to HydroServer](#connecting-to-hydroserver)), the datastream's id, plus an optional start
+and end date to limit the time range.
 
 The y-axis is labeled with the datastream's observed property and unit (for example,
 `Temperature (degC)`), and the x-axis is the observation date. If the observed property or unit can't
@@ -73,8 +89,9 @@ layer is reconfigured.
 ## HydroServer Datastream Dropdown
 
 The **HydroServer Datastream Dropdown** is a variable input that lets a dashboard viewer pick a
-datastream from a workspace. You configure it with the HydroServer host URL, an API key, the
-workspace id, and an optional site id. It fetches the workspace's datastreams and lists them
+datastream from a workspace. You configure it with the HydroServer connection (see
+[Connecting to HydroServer](#connecting-to-hydroserver)), the workspace id, and
+an optional site id. It fetches the workspace's datastreams and lists them
 in a dropdown, each labeled by its site as `Site Name - Datastream Name` and sorted alphabetically.
 If a site id is provided, the dropdown includes only the datastreams that belong to the specified
 site as selectable options.
@@ -91,8 +108,9 @@ list repopulates when the upstream workspace selection changes.
 ## HydroServer Sites Dropdown
 
 The **HydroServer Sites Dropdown** is a variable input that lets a dashboard viewer pick a site from a
-workspace. You configure it with the HydroServer host URL, an API key, and the workspace id. Once configured, it fetches
-the workspace's sites and lists them alphabetically in a dropdown.
+workspace. You configure it with the HydroServer connection (see
+[Connecting to HydroServer](#connecting-to-hydroserver)) and the workspace id. Once configured, it
+fetches the workspace's sites and lists them alphabetically in a dropdown.
 
 The selected site's id is published to the `HydroServer Site` dashboard variable, which other
 components reference with `${HydroServer Site}`. This is the same variable the HydroServer Sites Map and

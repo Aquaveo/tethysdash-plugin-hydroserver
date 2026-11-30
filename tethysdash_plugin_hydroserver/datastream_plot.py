@@ -1,5 +1,5 @@
 from tethysapp.tethysdash.plugin_helpers import TethysDashPlugin
-from tethysdash_plugin_hydroserver.utilities import date_clamp_to_datastream, hydroserver_instance_get
+from tethysdash_plugin_hydroserver.utilities import date_clamp_to_datastream, hydroserver_connection_parse, hydroserver_instance_get
 
 
 class HydroServerDatastreamPlot(TethysDashPlugin):
@@ -7,8 +7,7 @@ class HydroServerDatastreamPlot(TethysDashPlugin):
     
     name = "hydroserver_datastream_plot"
     args = {
-        "host_url": "text",
-        "api_key": "secret",
+        "connection": "secret",
         "datastream_id": "text",
         "date_start": "date",
         "date_end": "date"
@@ -29,7 +28,9 @@ class HydroServerDatastreamPlot(TethysDashPlugin):
         Fetch data from a HydroServer datastream and return it in a format suitable for Plotly plotting
         """
         # Get the HydroServer API instance
-        hs_api = hydroserver_instance_get(self.host_url, self.api_key)
+        connection = self.get_arg("connection")
+        host_url, api_key = hydroserver_connection_parse(connection)
+        hs_api = hydroserver_instance_get(host_url, api_key)
         
         # Get the datastream object from the HydroServer API
         datastream = hs_api.datastreams.get(uid=self.datastream_id)

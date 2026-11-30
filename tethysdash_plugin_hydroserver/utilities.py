@@ -4,6 +4,21 @@ from hydroserverpy import HydroServer
 from hydroserverpy.api.models import Datastream
 
 
+def hydroserver_connection_parse(connection: str) -> tuple[str, str]:
+    """
+    Split a "host_url|api_key" connection secret into its two parts.
+
+    Args:
+        connection (str): The combined connection secret, formatted as "<host_url>|<api_key>".
+
+    Returns:
+        tuple[str, str]: The host URL and the API key. Either may be an empty string if the connection secret is missing or incomplete.
+    """
+    # Split on the first "|" so an API key that itself contains "|" stays intact
+    host_url, _, api_key = (connection or "").partition("|")
+    return host_url.strip(), api_key.strip()
+
+
 def hydroserver_instance_get(host_url: str, api_key: str) -> HydroServer:
     """
     Get an authenticated instance of the HydroServer client.
