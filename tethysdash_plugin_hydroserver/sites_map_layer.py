@@ -8,7 +8,7 @@ class HydroServerSitesMapLayer(TethysDashPlugin):
     name = "hydroserver_sites_map_layer"
     args = {
         "host_url": "text",
-        "api_key": "text",
+        "api_key": "secret",
         "workspace_id": "text",
     }
     group = "HydroServer"
@@ -44,7 +44,7 @@ class HydroServerSitesMapLayer(TethysDashPlugin):
         layer_builder = LayerConfigurationBuilder(self.LAYER_NAME, "GeoJSON")
         layer_builder.set_plugin_source("hydroserver_sites_map_layer", {
             "host_url": host_url,
-            "api_key": api_key,
+            "api_key": "",  # Leave blank so the API key is not exposed in the client-side configuration
             "workspace_id": workspace_id,
         })
 

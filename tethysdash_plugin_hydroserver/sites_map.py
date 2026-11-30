@@ -11,7 +11,7 @@ class HydroServerSitesMap(TethysDashPlugin):
     name = "hydroserver_sites_map"
     args = {
         "host_url": "text",
-        "api_key": "text",
+        "api_key": "secret",
         "workspace_id": "text",
     }
     group = "HydroServer"

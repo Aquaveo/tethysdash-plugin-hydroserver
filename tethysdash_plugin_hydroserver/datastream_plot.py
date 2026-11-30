@@ -8,7 +8,7 @@ class HydroServerDatastreamPlot(TethysDashPlugin):
     name = "hydroserver_datastream_plot"
     args = {
         "host_url": "text",
-        "api_key": "text",
+        "api_key": "secret",
         "datastream_id": "text",
         "date_start": "date",
         "date_end": "date"

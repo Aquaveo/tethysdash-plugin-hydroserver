@@ -7,7 +7,7 @@ class HydroServerDatastreamDropdown(TethysDashPlugin):
     name = "hydroserver_datastream_dropdown"
     args = {
         "host_url": "text",
-        "api_key": "text",
+        "api_key": "secret",
         "workspace_id": "text",
         "site_id": "text",          # Optional
     }
