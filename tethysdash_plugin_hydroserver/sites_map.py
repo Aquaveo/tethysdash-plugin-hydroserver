@@ -24,7 +24,7 @@ class HydroServerSitesMap(TethysDashPlugin):
         "map",
     ]
     description = "A plugin for visualizing HydroServer sites on a map"
-    restricted = True
+    restricted = False
     
     LAYER_NAME = "HydroServer Sites"
 

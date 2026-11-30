@@ -20,7 +20,7 @@ class HydroServerDatastreamDropdown(TethysDashPlugin):
         "datastream",
     ]
     description = "A plugin for selecting a datastream from a HydroServer workspace using a dropdown menu"
-    restricted = True
+    restricted = False
 
     VARIABLE_NAME = "HydroServer Datastream"
 

@@ -19,7 +19,7 @@ class HydroServerSitesDropdown(TethysDashPlugin):
         "site",
     ]
     description = "A plugin for selecting a site from a HydroServer workspace using a dropdown menu"
-    restricted = True
+    restricted = False
 
     VARIABLE_NAME = "HydroServer Site"
 

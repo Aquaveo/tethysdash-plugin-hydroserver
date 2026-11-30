@@ -22,7 +22,7 @@ class HydroServerDatastreamPlot(TethysDashPlugin):
         "datastream",
     ]
     description = "A plugin for visualizing a datastream from a HydroServer using Plotly"
-    restricted = True
+    restricted = False
 
     def run(self):
         """

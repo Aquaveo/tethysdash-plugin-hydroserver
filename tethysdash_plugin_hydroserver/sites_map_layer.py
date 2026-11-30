@@ -23,7 +23,7 @@ class HydroServerSitesMapLayer(TethysDashPlugin):
     description = "A plugin for adding a HydroServer sites map layer to a map"
     dynamic_map_layer = True
     dynamic_map_layer_source = "GeoJSON"
-    restricted = True
+    restricted = False
 
     LAYER_NAME = "HydroServer Sites"
 
